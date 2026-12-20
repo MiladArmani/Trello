@@ -26,3 +26,6 @@ pytest-django==4.8.0        # Pytest plugin for Django
 
 # Extra (Optional utilities)
 django-filter==24.2         # Advanced filtering support in APIs
+
+# Extra Django tools (listed in INSTALLED_APPS)
+django-extensions==3.2.3   # Extra management commands and utilities

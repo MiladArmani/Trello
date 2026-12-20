@@ -16,7 +16,7 @@ def test_create_task():
     client = APIClient()
     client.force_authenticate(user=user)
 
-    url = reverse("task-list-create", kwargs={"board_pk": board.id})
+    url = reverse("task-list-create", kwargs={"workspace_pk": workspace.id, "board_pk": board.id})
     response = client.post(url, {
         "title": "Test Task",
         "description": "Just a test"

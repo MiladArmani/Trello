@@ -8,6 +8,8 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from django.db.models import Count
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema
 from boards.models import Board
 
 
@@ -31,6 +33,7 @@ class BoardReportView(APIView):
             raise PermissionDenied("You are not a member of this workspace.")
         return board
 
+    @extend_schema(responses=OpenApiTypes.OBJECT)
     def get(self, request, workspace_pk, board_pk):
         board = self.get_board(board_pk, request.user)
         if board.workspace_id != workspace_pk:
